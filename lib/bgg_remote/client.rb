@@ -17,10 +17,8 @@ class BggRemote::Client
     422 => BggRemote::Error::UnprocessableEntity
   }.freeze
 
-  def initialize(token, timeout: 10)
-    raise BggRemote::Error::MissingToken, "token is required" if token.nil?
-
-    @token   = token
+  def initialize(token = nil, timeout: 10)
+    @token = token
     @timeout = timeout
   end
 
@@ -34,6 +32,7 @@ class BggRemote::Client
   private
 
   def headers
+    return { "Accept" => "application/xml" } if token.nil? || token.empty?
     { "Accept" => "application/xml", "Authorization" => "Bearer #{token}" }
   end
 

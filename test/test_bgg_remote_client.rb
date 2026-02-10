@@ -12,6 +12,13 @@ class TestBggRemoteClient < Minitest::Test
     assert_equal "fake-token", @client.token
   end
 
+  def test_should_initialize_without_token
+    client = BggRemote::Client.new
+
+    assert_nil client.token
+    assert_equal 10, client.timeout
+  end
+
   def test_should_set_default_timeout
     assert_equal 10, @client.timeout
   end
